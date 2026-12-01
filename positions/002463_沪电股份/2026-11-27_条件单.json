@@ -1,0 +1,26 @@
+{
+ "symbol": "sz002463",
+ "name": "沪电股份",
+ "active": true,
+ "status_note": "2026-11-29 确认定价卖出支持监控时段，切回完整版执行",
+ "entry": {"date": "2026-11-27", "price": 89.20, "qty": 500, "cost_amount": 44600, "tranches": {"A": 200, "B": 300}},
+ "doc": "2026-11-27_条件单策略.md",
+ "phase1": [
+  {"id": 1, "name": "破位减仓", "type": "price", "app_type": "定价卖出", "side": "sell", "op": "<=", "trigger": 84.00, "window": "14:50-14:56", "qty": 200, "price": "last*0.99", "expire": "2026-12-31"},
+  {"id": 2, "name": "突破失败清仓", "type": "price", "app_type": "定价卖出", "side": "sell", "op": "<=", "trigger": 81.00, "window": "14:50-14:56", "qty": 300, "price": "last*0.99", "expire": "2026-12-31"},
+  {"id": 3, "name": "灾难止损", "type": "price", "app_type": "定价卖出", "side": "sell", "op": "<=", "trigger": 79.00, "window": "all_day", "qty": 500, "price": "last*0.99", "expire": "2026-12-31"},
+  {"id": 4, "name": "冲高回落止盈", "type": "trailing", "app_type": "回落卖出", "side": "sell", "activate": 94.00, "pullback_pct": 3.0, "window": "all_day", "qty": 200, "price": "bid1", "expire": "2026-12-31"},
+  {"id": 5, "name": "时间止损", "type": "timed", "app_type": "定时买卖", "side": "sell", "at": "2026-12-04 14:50", "qty": "remaining", "price": "last*0.99", "note": "到点必卖；当天价格 >= 96.07 或已突破确认则提前删除"}
+ ],
+ "linkage": [
+  {"on": 4, "cancel": [1, 2, 3], "add": [{"id": 6, "name": "保本单", "type": "price", "app_type": "定价卖出", "side": "sell", "op": "<=", "trigger": 89.00, "window": "all_day", "qty": 300, "price": "last*0.99"}]},
+  {"on": 1, "modify": [{"id": 3, "qty": 300}, {"id": 4, "qty": 300}]},
+  {"on": [2, 3, 5, 6], "cancel": "all", "close_trade": true},
+  {"on": "two_consecutive_closes_>=96.07", "cancel": "all_phase1", "add": "phase2"}
+ ],
+ "phase2": [
+  {"id": 7, "name": "突破失败止盈", "type": "price", "app_type": "定价卖出", "side": "sell", "op": "<=", "trigger": 92.00, "window": "14:50-14:56", "qty": "remaining", "price": "last*0.99", "weekly_review": "trigger = max(92, MA20)"},
+  {"id": 8, "name": "MA60区域止盈", "type": "trailing", "app_type": "回落卖出", "side": "sell", "activate": 100.00, "pullback_pct": 5.0, "window": "all_day", "qty": "floor(remaining/2, 100)", "price": "bid1"}
+ ],
+ "key_levels": {"30w_ma": 115.28, "ma60": 104.86, "ma250": 98.76, "limit_up_1130": 98.12, "swing_high": 96.07, "gap_supply": 90.70, "cost": 89.20, "box_top": 84.00, "fri_open_ma20": 81.00, "limit_down_1130": 80.28, "platform_low": 79.00, "low_60d": 71.77}
+}

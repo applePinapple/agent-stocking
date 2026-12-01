@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime caches & generated reports
+.cache/
+**/.cache/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.claude/settings.local.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

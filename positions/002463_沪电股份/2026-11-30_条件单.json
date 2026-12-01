@@ -1,0 +1,28 @@
+{
+ "symbol": "sz002463",
+ "name": "沪电股份",
+ "active": true,
+ "effective_from": "2026-12-01",
+ "doc": "2026-11-30_条件单策略.md",
+ "supersedes": "2026-11-27_条件单.json",
+ "status_note": "④ 已于 2026-11-30 以 92.70 卖出 200 股；第二阶段的 ⑦ 提前启用",
+ "position": {"qty": 300, "cost": 89.20, "realized_pnl": 700, "last_close": 95.90, "last_close_date": "2026-11-30"},
+ "cancelled": [1, 2, 3],
+ "filled": [{"id": 4, "date": "2026-11-30", "time": "13:28", "price": 92.70, "qty": 200}],
+ "active_orders": [
+  {"id": 6, "name": "保本单", "type": "price", "app_type": "定价卖出", "side": "sell", "op": "<=", "trigger": 89.00, "window": "all_day", "qty": 300, "price": "bid1", "expire_days": 30, "note": "11-30 设置，待核对"},
+  {"id": 7, "name": "尾盘止盈", "type": "price", "app_type": "定价卖出", "side": "sell", "op": "<=", "trigger": 92.00, "window": "14:50-14:56", "qty": 300, "price": "bid1", "expire_days": 30, "note": "12-01 新设，原第二阶段单提前启用"},
+  {"id": 5, "name": "时间止损", "type": "timed", "app_type": "定时买卖", "side": "sell", "at": "2026-12-04 14:50", "qty": 300, "price": "last*0.99", "note": "到点必卖；当天 14:50 前价格 >= 96.07 或已突破确认则提前删除"}
+ ],
+ "linkage": [
+  {"on": [5, 6, 7], "cancel": "all", "close_trade": true},
+  {"on": "two_consecutive_closes_>=96.07", "cancel": [5, 6], "keep": [7], "add": [8]},
+  {"on": 8, "modify": [{"id": 7, "qty": 200}]}
+ ],
+ "phase2": [
+  {"id": 7, "weekly_review": "trigger = max(92, MA20)", "qty": "remaining"},
+  {"id": 8, "name": "MA60区域止盈", "type": "trailing", "app_type": "回落卖出", "side": "sell", "activate": 100.00, "pullback_pct": 5.0, "window": "all_day", "qty": 100, "price": "bid1"}
+ ],
+ "breakout_count": {"level": 96.07, "consecutive_closes": 0, "as_of": "2026-11-30"},
+ "key_levels": {"30w_ma": 114.85, "limit_up_1201": 105.49, "ma60": 104.43, "ma250": 98.96, "swing_high": 96.07, "close_1130": 95.90, "pre_auction_1130": 94.26, "vwap_1130": 91.81, "gap_supply": 90.70, "cost": 89.20, "low_1130": 87.88, "limit_down_1201": 86.31, "ma20": 82.03}
+}

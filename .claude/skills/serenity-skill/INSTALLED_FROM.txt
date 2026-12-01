@@ -1,0 +1,3 @@
+source: https://github.com/muxuuu/serenity-skill
+commit: 193e409c6ec6acad8e52c29c0570470ed83e3eae
+installed: 2026-12-01 (project scope, copied per README; README/scripts/evals not copied)

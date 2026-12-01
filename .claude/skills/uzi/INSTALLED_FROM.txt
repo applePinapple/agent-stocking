@@ -1,0 +1,3 @@
+source: https://github.com/wbh604/UZI-Skill
+commit: 1306528f989987a79547d550f206ad93e48c5772
+installed: 2026-12-01 (project scope, copied as a plain skill instead of the Claude Code plugin; plugin SessionStart hook, screenshots and tests not copied)
